@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free QR Code Generator - Create custom QR codes instantly. Generate QR codes for URLs, text, and more with customizable colors. Mobile-friendly and easy to use.">
+    <meta name="keywords" content="QR code generator, free QR code, create QR code, custom QR code, QR code maker">
+    <title>Free QR Code Generator - Create Custom QR Codes Instantly</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-slate-800 dark:bg-slate-950 text-white shadow-lg">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center font-bold text-xl">QR</div>
+                <span class="text-xl font-bold">QR Code Generator</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#home" class="hover:text-indigo-400 transition">Home</a>
+                <a href="#how-it-works" class="hover:text-indigo-400 transition">How it Works</a>
+                <a href="#privacy" class="hover:text-indigo-400 transition">Privacy Policy</a>
+                <button id="darkModeToggle" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition">
+                    <span id="darkModeIcon">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Ad Placeholder Top -->
+    <div class="bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 p-8 text-center my-6">
+        <p class="text-gray-600 dark:text-gray-400 font-semibold">Advertisement - Top Banner (728x90 or Responsive)</p>
+        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">Paste your AdSense code here</p>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-4">Free QR Code Generator</h1>
+            <p class="text-lg text-slate-600 dark:text-gray-300">Create custom QR codes instantly - No signup required</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Left Side - Input Controls -->
+            <div class="md:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6">
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Customize Your QR Code</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Enter URL or Text</label>
+                        <input type="text" id="qrInput" placeholder="https://example.com" 
+                               class="w-full px-4 py-3 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent dark:bg-gray-700 dark:text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">QR Code Color</label>
+                            <input type="color" id="colorDark" value="#000000" 
+                                   class="w-full h-12 rounded-lg cursor-pointer border-2 border-slate-300 dark:border-gray-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Background Color</label>
+                            <input type="color" id="colorLight" value="#ffffff" 
+                                   class="w-full h-12 rounded-lg cursor-pointer border-2 border-slate-300 dark:border-gray-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">QR Code Style</label>
+                        <select id="qrStyle" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white">
+                            <option value="square">Square (Default)</option>
+                            <option value="dots">Dots</option>
+                            <option value="rounded">Rounded</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Frame Style</label>
+                        <select id="frameStyle" class="w-full px-4 py-3 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white">
+                            <option value="none">No Frame</option>
+                            <option value="simple">Simple Frame</option>
+                            <option value="rounded">Rounded Frame</option>
+                            <option value="elegant">Elegant Frame</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Upload Logo (Optional)</label>
+                        <input type="file" id="logoInput" accept="image/*" 
+                               class="w-full px-4 py-3 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white">
+                        <p class="text-xs text-slate-500 dark:text-gray-400 mt-1">Logo will be placed in the center of QR code</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Size (pixels)</label>
+                        <input type="number" id="qrSize" value="300" min="200" max="600" step="50"
+                               class="w-full px-4 py-3 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white">
+                    </div>
+
+                    <button id="generateBtn" 
+                            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-lg transition transform hover:scale-105 shadow-lg">
+                        Generate QR Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side - QR Preview & Ad -->
+            <div class="space-y-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 text-center">QR Code Preview</h3>
+                    <div id="qrCodeContainer" class="flex justify-center items-center min-h-[300px] bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                        <canvas id="qrCanvas"></canvas>
+                    </div>
+                    
+                    <div class="mt-4 space-y-2">
+                        <label class="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">Download Format</label>
+                        <select id="downloadFormat" class="w-full px-4 py-2 border-2 border-slate-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="pdf">PDF</option>
+                        </select>
+                        
+                        <button id="downloadBtn" disabled
+                                class="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold py-3 px-6 rounded-lg transition">
+                            Download QR Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ad Placeholder Sidebar -->
+                <div class="bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 p-6 text-center rounded-xl">
+                    <p class="text-gray-600 dark:text-gray-400 font-semibold">Advertisement</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">Sidebar Ad (300x250)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Content Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl p-8">
+            <article class="prose prose-slate dark:prose-invert max-w-none">
+                <h2 id="how-it-works" class="text-3xl font-bold text-slate-800 dark:text-white mb-6">What Are QR Codes and How Do They Work?</h2>
+                
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    QR codes, short for Quick Response codes, are two-dimensional barcodes that can store various types of information including URLs, text, contact details, and more. Originally developed in 1994 by Denso Wave, a Japanese automotive company, QR codes have become ubiquitous in modern digital communication. These square-shaped patterns consist of black modules arranged on a white background, which can be read by smartphone cameras and dedicated QR code scanners.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    The beauty of QR codes lies in their simplicity and versatility. Unlike traditional barcodes that only hold information horizontally, QR codes store data both horizontally and vertically, allowing them to contain significantly more information in a compact space. A standard QR code can hold up to 4,296 alphanumeric characters, making them ideal for storing website URLs, product information, event details, and even Wi-Fi credentials.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white mt-8 mb-4">Understanding Static vs. Dynamic QR Codes</h3>
+                
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    When generating QR codes, it's essential to understand the fundamental difference between static and dynamic QR codes, as this choice can significantly impact your marketing strategy and data analytics capabilities.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    <strong>Static QR Codes</strong> are permanent and cannot be edited once generated. The information is encoded directly into the QR code pattern itself. When you create a static QR code for a URL, that exact URL becomes part of the code's structure. Static QR codes are perfect for personal use, printed materials that won't need updates, or situations where tracking isn't necessary. The main advantages include unlimited scans, no expiration date, and the fact that they work forever without relying on any external service. Our free QR code generator creates static codes, ensuring your codes will work indefinitely.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    <strong>Dynamic QR Codes</strong>, on the other hand, use a short redirect URL that points to your actual destination. This means you can change where the QR code directs users even after it's been printed or distributed. Dynamic codes also provide valuable analytics such as scan counts, locations, devices used, and time stamps. They're ideal for marketing campaigns, business cards, and any scenario where you might need to update the destination or track performance. However, dynamic codes typically require a subscription service and may have scan limits or expiration dates depending on your provider.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white mt-8 mb-4">How to Scan QR Codes: A Complete Guide</h3>
+                
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    Scanning QR codes has become incredibly straightforward with modern smartphones. Most devices manufactured after 2017 have built-in QR code scanning capabilities directly in their native camera apps, eliminating the need for third-party applications.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    <strong>For iPhone users (iOS 11 and later):</strong> Simply open your Camera app and point it at the QR code. A notification will appear at the top of your screen showing the encoded information. Tap the notification to open the link or view the content. Ensure that the "Scan QR Codes" option is enabled in Settings > Camera.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    <strong>For Android users:</strong> Most Android devices running Android 9 or later have QR scanning built into Google Lens or the native camera app. Open your camera and point it at the QR code. Some devices may require you to tap and hold on the QR code or use Google Lens explicitly. If your device doesn't support native scanning, download a reputable QR scanner app from the Google Play Store.
+                </p>
+
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    When scanning QR codes, ensure you have adequate lighting and hold your device steady about 6-8 inches away from the code. Most smartphones will automatically focus and recognize the QR code within seconds. Always be cautious when scanning QR codes from unknown sources, as they can potentially direct you to malicious websites or trigger unwanted downloads.
+                </p>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white mt-8 mb-4">Best Practices for QR Code Design and Implementation</h3>
+                
+                <p class="text-slate-700 dark:text-gray-300 leading-relaxed mb-4">
+                    Creating effective QR codes goes beyond simple generation. Consider the contrast between your QR code color and background—dark colors on light backgrounds work best. Ensure adequate sizing: QR codes should be at least 2x2 centimeters (approximately 0.8x0.8 inches) for reliable scanning. Always test your QR codes on multiple devices before printing or distributing them. Include a call-to-action near your QR code, such as "Scan to visit our website" or "Scan for exclusive offers," to increase engagement rates. Finally, position QR codes in easily accessible locations where users can comfortably hold their phones at the appropriate distance and angle for scanning.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Ad Placeholder Bottom -->
+    <div class="bg-gray-100 dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 p-8 text-center my-6">
+        <p class="text-gray-600 dark:text-gray-400 font-semibold">Advertisement - Bottom Banner (728x90 or Responsive)</p>
+        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">Paste your AdSense code here</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 dark:bg-slate-950 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">QR Code Generator</h4>
+                    <p class="text-slate-300">Free, fast, and easy-to-use QR code generation tool. Create custom QR codes for any purpose.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#privacy" class="text-slate-300 hover:text-indigo-400 transition">Privacy Policy</a></li>
+                        <li><a href="#terms" class="text-slate-300 hover:text-indigo-400 transition">Terms of Service</a></li>
+                        <li><a href="#cookies" class="text-slate-300 hover:text-indigo-400 transition">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contact Us</h4>
+                    <p class="text-slate-300 mb-2">Have questions or feedback?</p>
+                    <p class="text-slate-300">Email: support@qrcodegenerator.com</p>
+                    <p class="text-slate-300 mt-2">Follow us on social media</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2024 QR Code Generator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
